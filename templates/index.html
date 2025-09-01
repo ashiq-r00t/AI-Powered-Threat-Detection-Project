@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Cybersecurity Dashboard</title>
+</head>
+<body>
+    <h1>AI-Powered Cybersecurity Dashboard</h1>
+    <p>Total Log Entries: {{ total }}</p>
+    <p>Normal Events: {{ normal }}</p>
+    <p><strong>Anomalies Detected: {{ anomalies }}</strong></p>
+
+    <h2>Latest 10 Anomalies</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Source IP</th>
+            <th>Event Type</th>
+            <th>Bytes Transferred</th>
+        </tr>
+        {% for anomaly in latest_anomalies %}
+        <tr>
+            <td>{{ anomaly.source_ip }}</td>
+            <td>{{ anomaly.event_type }}</td>
+            <td>{{ anomaly.bytes_transferred }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+
